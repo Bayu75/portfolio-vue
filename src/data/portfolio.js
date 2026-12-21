@@ -87,24 +87,10 @@ export const projects = [
       'Marketplace pertanian B2B penghubung petani lokal dan bisnis kuliner untuk mempermudah distribusi hasil panen segar secara transparan.',
     tech: ['Laravel', 'MySQL', 'Tailwind CSS'],
     image:
-      'https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=900&q=80',
+      '/portfolio/TaniLoka.png',
     fallbackImage: 'https://placehold.co/900x560/1e293b/38bdf8?text=TaniLoka',
-    demoUrl: 'https://taniloka-demo.example.com',
+    demoUrl: 'https://taniloka.up.railway.app/',
     repoUrl: 'https://github.com/Bayu75/taniloka',
-  },
-  {
-    id: 'kampushub',
-    title: 'KampusHUB',
-    category: 'Web App',
-    categories: ['Web App', 'UI/UX'],
-    description:
-      'Platform kolaborasi belajar lintas fakultas berbasis AI yang membantu mahasiswa berdiskusi, berbagi materi, dan menyusun rencana belajar.',
-    tech: ['React', 'Tailwind CSS'],
-    image:
-      'https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=900&q=80',
-    fallbackImage: 'https://placehold.co/900x560/1e293b/38bdf8?text=KampusHUB',
-    demoUrl: 'https://kampushub-demo.example.com',
-    repoUrl: 'https://github.com/Bayu75/kampushub',
   },
   {
     id: 'siera',
@@ -113,12 +99,12 @@ export const projects = [
     categories: ['Web App'],
     description:
       'Sistem informasi manajemen berbasis web untuk pengelolaan data operasional, pelaporan terstruktur, dan pemantauan aktivitas tim.',
-    tech: ['Laravel', 'MySQL', 'JavaScript'],
+    tech: ['Laravel', 'MySQL', 'Tailwind CSS', 'DomPDF'],
     image:
-      'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=900&q=80',
+      '/portfolio/SIERA.png',
     fallbackImage: 'https://placehold.co/900x560/1e293b/38bdf8?text=SIERA',
     demoUrl: 'https://siera-demo.example.com',
-    repoUrl: 'https://github.com/Bayu75/siera',
+    repoUrl: 'https://github.com/Bayu75/Sistem-Informasi-E-Surat-Informatika',
   },
   {
     id: 'kubi',
@@ -127,12 +113,12 @@ export const projects = [
     categories: ['UI/UX', 'Web App'],
     description:
       'Aplikasi web interaktif modern dengan antarmuka minimalis, navigasi responsif, dan micro-interaction halus berbasis komponen.',
-    tech: ['Vue', 'Tailwind CSS'],
+    tech: ['Laravel', 'Tailwind CSS', 'MySQL'],
     image:
-      'https://images.unsplash.com/photo-1559028012-481c04fa702d?auto=format&fit=crop&w=900&q=80',
+      '/portfolio/KUBI.png',
     fallbackImage: 'https://placehold.co/900x560/1e293b/38bdf8?text=KUBI',
     demoUrl: 'https://kubi-demo.example.com',
-    repoUrl: 'https://github.com/Bayu75/kubi',
+    repoUrl: 'https://github.com/Bayu75/Kursus-Hobi',
   },
   {
     id: 'sipilsaku',
@@ -141,11 +127,11 @@ export const projects = [
     categories: ['Web App'],
     description:
       'Aplikasi web utilitas & perhitungan teknik sipil yang membantu estimasi kebutuhan material dan kalkulasi struktur dasar secara praktis.',
-    tech: ['JavaScript', 'PHP', 'MySQL'],
+    tech: ['JavaScript', 'Tailwind CSS', 'Laravel', 'MySQL'],
     image:
-      'https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=900&q=80',
+      '/portfolio/sipilsaku.png',
     fallbackImage: 'https://placehold.co/900x560/1e293b/38bdf8?text=SipilSaku',
     demoUrl: 'https://sipilsaku-demo.example.com',
-    repoUrl: 'https://github.com/Bayu75/sipilsaku',
+    repoUrl: 'https://github.com/chandraputra06/sipilsaku',
   },
 ]
