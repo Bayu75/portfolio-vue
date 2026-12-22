@@ -16,6 +16,7 @@ const skillIcons = {
   mysql: 'simple-icons:mysql',
   figma: 'simple-icons:figma',
   git: 'simple-icons:git',
+  python: 'simple-icons:python',
 }
 </script>
 

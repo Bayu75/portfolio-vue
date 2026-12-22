@@ -166,7 +166,7 @@ const copyEmail = async () => {
 <template>
   <section
     id="contact"
-    class="scroll-mt-16 border-t border-slate-200/70 bg-white/50 py-20 sm:py-24 transition-colors duration-300 dark:border-slate-800/70 dark:bg-slate-900/30"
+    class="scroll-mt-16 py-20 sm:py-24 transition-colors duration-300"
   >
     <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
       <!-- Header -->
