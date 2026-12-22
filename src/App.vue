@@ -52,19 +52,26 @@ watch(isDark, (newValue) => {
 
 <template>
   <div
-    class="min-h-screen bg-slate-50 text-slate-900 transition-colors duration-300 dark:bg-slate-950 dark:text-slate-100"
+    class="relative min-h-screen overflow-x-clip bg-slate-50 text-slate-900 transition-colors duration-300 dark:bg-slate-950 dark:text-slate-100"
   >
-    <Navbar :is-dark="isDark" @toggle-theme="toggleTheme" />
+    <!-- Pola Cahaya Bulat Berulang Full Halaman -->
+    <div
+      class="bg-glow-orbs pointer-events-none absolute inset-0 z-0 select-none"
+      aria-hidden="true"
+    ></div>
 
-    <main>
-      <Hero />
-      <About />
-      <Skills />
-      <Portfolio />
-      <Certificates />
-      <Contact />
-    </main>
-
-    <Footer />
+    <!-- Konten Utama Website -->
+    <div class="relative z-10">
+      <Navbar :is-dark="isDark" @toggle-theme="toggleTheme" />
+      <main>
+        <Hero />
+        <About />
+        <Skills />
+        <Portfolio />
+        <Certificates />
+        <Contact />
+      </main>
+      <Footer />
+    </div>
   </div>
 </template>
