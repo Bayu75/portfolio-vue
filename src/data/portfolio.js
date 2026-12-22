@@ -128,6 +128,7 @@ export const projects = [
       '/portfolio/sipilsaku.webp',
     fallbackImage: 'https://placehold.co/900x560/1e293b/38bdf8?text=SipilSaku',
     demoUrl: '',
+    url: 'https://sipilsaku.site/',
     repoUrl: 'https://github.com/chandraputra06/sipilsaku',
   },
 ]
