@@ -110,7 +110,7 @@ const handleImageError = (projectId) => {
         >
           <!-- Project Preview Image -->
           <div
-            class="relative aspect-[16/10] overflow-hidden bg-slate-100 dark:bg-slate-800"
+            class="relative aspect-16/9 overflow-hidden bg-slate-100 dark:bg-slate-800"
           >
             <img
               :src="getImageSrc(project)"

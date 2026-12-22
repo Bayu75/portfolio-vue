@@ -28,12 +28,12 @@ import { about, profile } from '../data/portfolio'
         class="rounded-2xl border border-slate-200 bg-white p-7 shadow-sm transition-colors duration-300 sm:p-10 dark:border-slate-800 dark:bg-slate-900"
       >
         <div
-          class="space-y-4 text-base leading-relaxed text-slate-600 sm:text-lg dark:text-slate-400"
+          class="space-y-4 text-base leading-relaxed text-slate-600 text-sm md:text-lg dark:text-slate-400"
         >
           <p v-for="(paragraph, idx) in about.paragraphs" :key="idx">
             {{ paragraph }}
           </p>
-        </div>
+        </div>    
 
         <!-- Info & Social Media -->
         <div
@@ -66,7 +66,6 @@ import { about, profile } from '../data/portfolio'
               </p>
             </div>
           </div>
-
           <!-- Social Icons -->
           <div class="flex items-center gap-3">
             <!-- GitHub -->
@@ -111,6 +110,7 @@ import { about, profile } from '../data/portfolio'
               <Icon icon="ri:mail-line" class="h-4 w-4" />
             </a>
           </div>
+
         </div>
       </div>
     </div>

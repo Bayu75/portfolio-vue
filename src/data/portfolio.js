@@ -40,26 +40,6 @@ export const about = {
     'Saya merupakan mahasiswa Informatika yang memiliki ketertarikan besar dalam bidang Software Development, khususnya Full-Stack Web Development. Saya tertarik untuk membangun aplikasi web secara menyeluruh, mulai dari merancang antarmuka yang intuitif dan responsif hingga mengembangkan fungsionalitas backend serta pengelolaan database.',
     'Saya senantiasa mengembangkan kemampuan dalam mempelajari teknologi baru, menyelesaikan permasalahan, dan membangun solusi digital yang fungsional serta bermanfaat. Saya memiliki tujuan untuk terus berkembang menjadi seorang Full-Stack Developer yang mampu menciptakan aplikasi web secara efektif dan berkelanjutan.',
   ],
-  highlights: [
-    {
-      title: 'Frontend Modern & Responsif',
-      description:
-        'Membangun UI interaktif yang cepat, aksesibel, dan nyaman digunakan di berbagai ukuran layar dengan Vue, React, dan Tailwind CSS.',
-      icon: 'layout',
-    },
-    {
-      title: 'Backend & Basis Data Skalabel',
-      description:
-        'Merancang RESTful API, logika bisnis, dan struktur database relasional yang terorganisir dengan Laravel, PHP, Node.js, dan MySQL.',
-      icon: 'server',
-    },
-    {
-      title: 'Berorientasi Pengalaman Pengguna',
-      description:
-        'Menjaga kesederhanaan alur, konsistensi visual, dan performa aplikasi agar setiap fitur terasa ringan dan tepat guna.',
-      icon: 'sparkles',
-    },
-  ],
 }
 
 export const skills = [
@@ -75,7 +55,7 @@ export const skills = [
   { name: 'Git', category: 'Tools', key: 'git' },
 ]
 
-export const projectCategories = ['All', 'Web App', 'UI/UX']
+export const projectCategories = ['All', 'Web App']
 
 export const projects = [
   {
@@ -98,7 +78,7 @@ export const projects = [
     category: 'Web App',
     categories: ['Web App'],
     description:
-      'Sistem informasi manajemen berbasis web untuk pengelolaan data operasional, pelaporan terstruktur, dan pemantauan aktivitas tim.',
+      'Sistem informasi pengajuan surat akademik berbasis web untuk Program Studi Informatika dengan alur verifikasi bertingkat (Mahasiswa, Admin TU, Kaprodi), pelacakan status, notifikasi, serta laporan dalam format PDF.',
     tech: ['Laravel', 'MySQL', 'Tailwind CSS', 'DomPDF'],
     image:
       '/portfolio/SIERA.png',
@@ -124,10 +104,10 @@ export const projects = [
   {
     id: 'kubi',
     title: 'KUBI',
-    category: 'UI/UX',
-    categories: ['UI/UX', 'Web App'],
+    category: 'Web App',
+    categories: ['Web App'],
     description:
-      'Aplikasi web interaktif modern dengan antarmuka minimalis, navigasi responsif, dan micro-interaction halus berbasis komponen.',
+      'Platform kursus hobi berbasis web untuk menjelajahi dan mendaftar kursus, melakukan pembayaran dengan verifikasi admin, mengakses materi, memberi ulasan, serta mengunduh sertifikat PDF.',
     tech: ['Laravel', 'Tailwind CSS', 'MySQL'],
     image:
       '/portfolio/KUBI.png',
@@ -141,7 +121,7 @@ export const projects = [
     category: 'Web App',
     categories: ['Web App'],
     description:
-      'Aplikasi web utilitas & perhitungan teknik sipil yang membantu estimasi kebutuhan material dan kalkulasi struktur dasar secara praktis.',
+      'Platform e-learning dan toko e-book untuk Teknik Sipil dengan katalog kursus video, checkout via WhatsApp, dan panel admin. Berkontribusi dalam slicing halaman Kursus, Tentang Kami, dan FAQ.',
     tech: ['JavaScript', 'Tailwind CSS', 'Laravel', 'MySQL'],
     image:
       '/portfolio/sipilsaku.png',
