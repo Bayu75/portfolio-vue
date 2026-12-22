@@ -35,10 +35,10 @@ export const navLinks = [
 
 export const about = {
   badge: 'Tentang Saya',
-  heading: 'Menggabungkan Logika Backend yang Kuat dengan Antarmuka yang Intuitif',
+  heading: 'Turning Ideas Into Digital Solutions.',
   paragraphs: [
-    'Halo! Saya Kadek Bayu Dwi Pradnya, akrab disapa Bayu — seorang mahasiswa Informatika dari Bali, Indonesia yang memiliki ketertarikan mendalam pada pengembangan web full-stack.',
-    'Saya menikmati seluruh proses pengembangan produk digital: mulai dari merancang antarmuka modern yang bersih di Figma, membangun pengalaman interaktif dengan Vue, React, dan Tailwind CSS, hingga merancang arsitektur API serta basis data yang rapi menggunakan Laravel, PHP, Node.js, dan MySQL.',
+    'Saya merupakan mahasiswa Informatika yang memiliki ketertarikan besar dalam bidang Software Development, khususnya Full-Stack Web Development. Saya tertarik untuk membangun aplikasi web secara menyeluruh, mulai dari merancang antarmuka yang intuitif dan responsif hingga mengembangkan fungsionalitas backend serta pengelolaan database.',
+    'Saya senantiasa mengembangkan kemampuan dalam mempelajari teknologi baru, menyelesaikan permasalahan, dan membangun solusi digital yang fungsional serta bermanfaat. Saya memiliki tujuan untuk terus berkembang menjadi seorang Full-Stack Developer yang mampu menciptakan aplikasi web secara efektif dan berkelanjutan.',
   ],
   highlights: [
     {
@@ -89,7 +89,7 @@ export const projects = [
     image:
       '/portfolio/TaniLoka.png',
     fallbackImage: 'https://placehold.co/900x560/1e293b/38bdf8?text=TaniLoka',
-    demoUrl: 'https://taniloka.up.railway.app/',
+    demoUrl: '',
     repoUrl: 'https://github.com/Bayu75/taniloka',
   },
   {
@@ -103,8 +103,23 @@ export const projects = [
     image:
       '/portfolio/SIERA.png',
     fallbackImage: 'https://placehold.co/900x560/1e293b/38bdf8?text=SIERA',
-    demoUrl: 'https://siera-demo.example.com',
+    demoUrl: '',
     repoUrl: 'https://github.com/Bayu75/Sistem-Informasi-E-Surat-Informatika',
+  },
+  {
+    id: 'web-portfolio',
+    title: 'Web Portfolio',
+    category: 'Web App',
+    categories: ['Web App'],
+    description:
+      'Website portofolio pribadi versi pertama untuk menampilkan profil, daftar keahlian, dan galeri proyek. Dibangun dengan arsitektur komponen React dan desain responsif menggunakan Tailwind CSS.',
+    tech: ['React', 'Tailwind CSS'],
+    image:
+      '/portfolio/web-portfolio.png',
+    fallbackImage: 'https://placehold.co/900x560/1e293b/38bdf8?text=SIERA',
+    demoUrl: '',
+    url: 'https://bayudwi.vercel.app/',
+    repoUrl: 'https://github.com/Bayu75/Bayu',
   },
   {
     id: 'kubi',
@@ -117,7 +132,7 @@ export const projects = [
     image:
       '/portfolio/KUBI.png',
     fallbackImage: 'https://placehold.co/900x560/1e293b/38bdf8?text=KUBI',
-    demoUrl: 'https://kubi-demo.example.com',
+    demoUrl: '',
     repoUrl: 'https://github.com/Bayu75/Kursus-Hobi',
   },
   {
@@ -131,7 +146,7 @@ export const projects = [
     image:
       '/portfolio/sipilsaku.png',
     fallbackImage: 'https://placehold.co/900x560/1e293b/38bdf8?text=SipilSaku',
-    demoUrl: 'https://sipilsaku-demo.example.com',
+    demoUrl: '',
     repoUrl: 'https://github.com/chandraputra06/sipilsaku',
   },
 ]
