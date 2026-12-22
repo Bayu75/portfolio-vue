@@ -7,7 +7,7 @@ export const profile = {
   status: 'Available for Projects / Internship',
   bio: 'Mahasiswa Informatika & Full-Stack Web Developer yang fokus membangun aplikasi web interaktif, skalabel, dan berorientasi pada pengalaman pengguna.',
   avatarUrl:
-    '/aku.png',
+    '/aku.webp',
   avatarFallback: 'https://placehold.co/600x600/0f172a/38bdf8?text=Bayu',
   cvUrl: '/CV-Bayu.pdf',
   socials: {
@@ -30,6 +30,7 @@ export const navLinks = [
   { label: 'About', href: '#about', id: 'about' },
   { label: 'Skills', href: '#skills', id: 'skills' },
   { label: 'Projects', href: '#projects', id: 'projects' },
+  { id: 'certificates', label: 'Certificates', href: '#certificates' },
   { label: 'Contact', href: '#contact', id: 'contact' },
 ]
 
@@ -67,7 +68,7 @@ export const projects = [
       'Marketplace pertanian B2B penghubung petani lokal dan bisnis kuliner untuk mempermudah distribusi hasil panen segar secara transparan.',
     tech: ['Laravel', 'MySQL', 'Tailwind CSS'],
     image:
-      '/portfolio/TaniLoka.png',
+      '/portfolio/TaniLoka.webp',
     fallbackImage: 'https://placehold.co/900x560/1e293b/38bdf8?text=TaniLoka',
     demoUrl: '',
     repoUrl: 'https://github.com/Bayu75/taniloka',
@@ -81,7 +82,7 @@ export const projects = [
       'Sistem informasi pengajuan surat akademik berbasis web untuk Program Studi Informatika dengan alur verifikasi bertingkat (Mahasiswa, Admin TU, Kaprodi), pelacakan status, notifikasi, serta laporan dalam format PDF.',
     tech: ['Laravel', 'MySQL', 'Tailwind CSS', 'DomPDF'],
     image:
-      '/portfolio/SIERA.png',
+      '/portfolio/SIERA.webp',
     fallbackImage: 'https://placehold.co/900x560/1e293b/38bdf8?text=SIERA',
     demoUrl: '',
     repoUrl: 'https://github.com/Bayu75/Sistem-Informasi-E-Surat-Informatika',
@@ -95,8 +96,8 @@ export const projects = [
       'Website portofolio pribadi versi pertama untuk menampilkan profil, daftar keahlian, dan galeri proyek. Dibangun dengan arsitektur komponen React dan desain responsif menggunakan Tailwind CSS.',
     tech: ['React', 'Tailwind CSS'],
     image:
-      '/portfolio/web-portfolio.png',
-    fallbackImage: 'https://placehold.co/900x560/1e293b/38bdf8?text=SIERA',
+      '/portfolio/web-portfolio.webp',
+    fallbackImage: 'https://placehold.co/900x560/1e293b/38bdf8?text=Web-Portfolio',
     demoUrl: '',
     url: 'https://bayudwi.vercel.app/',
     repoUrl: 'https://github.com/Bayu75/Bayu',
@@ -110,7 +111,7 @@ export const projects = [
       'Platform kursus hobi berbasis web untuk menjelajahi dan mendaftar kursus, melakukan pembayaran dengan verifikasi admin, mengakses materi, memberi ulasan, serta mengunduh sertifikat PDF.',
     tech: ['Laravel', 'Tailwind CSS', 'MySQL'],
     image:
-      '/portfolio/KUBI.png',
+      '/portfolio/KUBI.webp',
     fallbackImage: 'https://placehold.co/900x560/1e293b/38bdf8?text=KUBI',
     demoUrl: '',
     repoUrl: 'https://github.com/Bayu75/Kursus-Hobi',
@@ -124,9 +125,30 @@ export const projects = [
       'Platform e-learning dan toko e-book untuk Teknik Sipil dengan katalog kursus video, checkout via WhatsApp, dan panel admin. Berkontribusi dalam slicing halaman Kursus, Tentang Kami, dan FAQ.',
     tech: ['JavaScript', 'Tailwind CSS', 'Laravel', 'MySQL'],
     image:
-      '/portfolio/sipilsaku.png',
+      '/portfolio/sipilsaku.webp',
     fallbackImage: 'https://placehold.co/900x560/1e293b/38bdf8?text=SipilSaku',
     demoUrl: '',
     repoUrl: 'https://github.com/chandraputra06/sipilsaku',
+  },
+]
+
+export const certificates = [
+  {
+    id: 1,
+    title: 'Belajar Dasar AI',
+    issuer: 'Dicoding Indonesia',
+    date: '2025',
+    credentialId: 'RVZKG7WEQXD5',
+    credentialUrl: 'https://www.dicoding.com/certificates/RVZKG7WEQXD5',
+    image: '/sertifikat/belajar-dasar-ai.webp',
+  },
+  {
+    id: 2,
+    title: 'Belajar Dasar Pemograman Web',
+    issuer: 'Dicoding Indonesia',
+    date: '2026',
+    credentialId: 'ERZRL25Y2ZYV',
+    credentialUrl: 'https://www.dicoding.com/certificates/ERZRL25Y2ZYV',
+    image: '/sertifikat/belajar-dasar-pemrograman-web.webp',
   },
 ]
