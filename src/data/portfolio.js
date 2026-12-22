@@ -40,26 +40,6 @@ export const about = {
     'Saya merupakan mahasiswa Informatika yang memiliki ketertarikan besar dalam bidang Software Development, khususnya Full-Stack Web Development. Saya tertarik untuk membangun aplikasi web secara menyeluruh, mulai dari merancang antarmuka yang intuitif dan responsif hingga mengembangkan fungsionalitas backend serta pengelolaan database.',
     'Saya senantiasa mengembangkan kemampuan dalam mempelajari teknologi baru, menyelesaikan permasalahan, dan membangun solusi digital yang fungsional serta bermanfaat. Saya memiliki tujuan untuk terus berkembang menjadi seorang Full-Stack Developer yang mampu menciptakan aplikasi web secara efektif dan berkelanjutan.',
   ],
-  highlights: [
-    {
-      title: 'Frontend Modern & Responsif',
-      description:
-        'Membangun UI interaktif yang cepat, aksesibel, dan nyaman digunakan di berbagai ukuran layar dengan Vue, React, dan Tailwind CSS.',
-      icon: 'layout',
-    },
-    {
-      title: 'Backend & Basis Data Skalabel',
-      description:
-        'Merancang RESTful API, logika bisnis, dan struktur database relasional yang terorganisir dengan Laravel, PHP, Node.js, dan MySQL.',
-      icon: 'server',
-    },
-    {
-      title: 'Berorientasi Pengalaman Pengguna',
-      description:
-        'Menjaga kesederhanaan alur, konsistensi visual, dan performa aplikasi agar setiap fitur terasa ringan dan tepat guna.',
-      icon: 'sparkles',
-    },
-  ],
 }
 
 export const skills = [
