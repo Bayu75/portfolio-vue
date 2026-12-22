@@ -1,9 +1,29 @@
 <script setup>
-import { ref } from "vue";
+import { ref, computed } from "vue";
 import { Icon } from "@iconify/vue";
 import { projects } from "../data/portfolio";
 
+const activeCategory = ref("Semua");
 const failedImages = ref({});
+
+const categories = computed(() => {
+  const uniqueCategories = new Set();
+  projects.forEach((project) => {
+    if (Array.isArray(project.categories)) {
+      project.categories.forEach((cat) => uniqueCategories.add(cat));
+    }
+  });
+  return ["Semua", ...uniqueCategories];
+});
+
+const filteredProjects = computed(() => {
+  if (activeCategory.value === "Semua") {
+    return projects;
+  }
+  return projects.filter((project) =>
+    project.categories?.includes(activeCategory.value)
+  );
+});
 
 const getImageSrc = (project) => {
   return failedImages.value[project.id] ? project.fallbackImage : project.image;
@@ -23,28 +43,56 @@ const handleImageError = (projectId) => {
     class="scroll-mt-16 py-20 sm:py-24 transition-colors duration-300"
   >
     <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-      <!-- Section Heading -->
-      <div class="mb-14 max-w-2xl">
-        <span
-          class="inline-block py-1 text-xs font-semibold uppercase tracking-wider text-blue-600 dark:text-sky-400"
+      <!-- Section Heading & Category Filter -->
+      <div
+        class="mb-14 flex flex-col justify-between gap-6 lg:flex-row lg:items-end"
+      >
+        <div class="max-w-2xl">
+          <span
+            class="inline-block py-1 text-xs font-semibold uppercase tracking-wider text-blue-600 dark:text-sky-400"
+          >
+            Portofolio Pilihan
+          </span>
+          <h2
+            class="mt-4 font-display text-2xl font-bold tracking-tight text-slate-900 sm:text-4xl dark:text-slate-100"
+          >
+            Proyek yang Pernah Dibangun
+          </h2>
+          <p class="mt-3 text-base text-slate-600 dark:text-slate-400">
+            Beberapa studi kasus aplikasi web dan eksplorasi antarmuka yang saya
+            kerjakan.
+          </p>
+        </div>
+
+        <!-- Category Filter Buttons -->
+        <div
+          class="flex flex-wrap gap-2"
+          role="tablist"
+          aria-label="Filter kategori proyek"
         >
-          Portofolio Pilihan
-        </span>
-        <h2
-          class="mt-4 font-display text-2xl font-bold tracking-tight text-slate-900 sm:text-4xl dark:text-slate-100"
-        >
-          Proyek yang Pernah Dibangun
-        </h2>
-        <p class="mt-3 text-base text-slate-600 dark:text-slate-400">
-          Beberapa studi kasus aplikasi web dan eksplorasi antarmuka yang saya
-          kerjakan.
-        </p>
+          <button
+            v-for="category in categories"
+            :key="category"
+            type="button"
+            role="tab"
+            :aria-selected="activeCategory === category"
+            @click="activeCategory = category"
+            class="rounded-xl px-4 py-2 text-xs font-semibold transition-all duration-200 cursor-pointer"
+            :class="
+              activeCategory === category
+                ? 'bg-blue-600 text-white shadow-sm shadow-blue-600/20 dark:bg-sky-500 dark:text-slate-950 dark:shadow-sky-500/20'
+                : 'bg-slate-200/70 text-slate-700 hover:bg-blue-50 hover:text-blue-600 dark:bg-slate-800/80 dark:text-slate-300 dark:hover:bg-sky-500/15 dark:hover:text-sky-400'
+            "
+          >
+            {{ category }}
+          </button>
+        </div>
       </div>
 
       <!-- Projects Alternating Vertical List (Borderless) -->
       <div class="flex flex-col gap-14 lg:gap-20">
         <article
-          v-for="(project, index) in projects"
+          v-for="(project, index) in filteredProjects"
           :key="project.id"
           :class="index % 2 === 1 ? 'lg:flex-row-reverse' : 'lg:flex-row'"
           class="group flex flex-col items-center gap-6 lg:gap-12"

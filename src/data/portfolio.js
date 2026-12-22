@@ -54,11 +54,24 @@ export const skills = [
   { name: 'MySQL', category: 'Database', key: 'mysql' },
   { name: 'Figma', category: 'UI/UX', key: 'figma' },
   { name: 'Git', category: 'Tools', key: 'git' },
+  { name: 'Python', category: 'Language', key: 'python' },
 ]
 
-export const projectCategories = ['All', 'Web App']
+export const projectCategories = ['All', 'Web App', "Machine Learning"]
 
 export const projects = [
+  {
+    id: "moviematch",
+  title: "MovieMatch",
+  description:
+    "Aplikasi web rekomendasi film berbasis Content-Based Filtering menggunakan TF-IDF dan Cosine Similarity untuk mencari kemiripan film berdasarkan sinopsis, kata kunci, genre, dan pemeran. Dilengkapi fitur eksplorasi katalog, pencarian film serupa lengkap dengan indikator tingkat kemiripan, sistem autentikasi pengguna, mode terang/gelap, serta pengujian unit dan dukungan deployment Docker.",
+  image: "/portfolio/MovieMatch.webp",
+  fallbackImage: "https://placehold.co/900x560/1e293b/38bdf8?text=MovieMatch",
+  categories: ["Machine Learning", "Web App"],
+  tech: ["Python", "Flask", "Scikit-Learn", "TF-IDF", "SQLAlchemy", "Tailwind CSS", "Docker",],
+  demoUrl: "",
+  repoUrl: "https://github.com/Bayu75/rekomendasi-film",
+  },
   {
     id: 'taniloka',
     title: 'TaniLoka',
