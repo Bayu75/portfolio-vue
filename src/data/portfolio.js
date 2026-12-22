@@ -55,7 +55,7 @@ export const skills = [
   { name: 'Git', category: 'Tools', key: 'git' },
 ]
 
-export const projectCategories = ['All', 'Web App', 'UI/UX']
+export const projectCategories = ['All', 'Web App']
 
 export const projects = [
   {
@@ -78,7 +78,7 @@ export const projects = [
     category: 'Web App',
     categories: ['Web App'],
     description:
-      'Sistem informasi manajemen berbasis web untuk pengelolaan data operasional, pelaporan terstruktur, dan pemantauan aktivitas tim.',
+      'Sistem informasi pengajuan surat akademik berbasis web untuk Program Studi Informatika dengan alur verifikasi bertingkat (Mahasiswa, Admin TU, Kaprodi), pelacakan status, notifikasi, serta laporan dalam format PDF.',
     tech: ['Laravel', 'MySQL', 'Tailwind CSS', 'DomPDF'],
     image:
       '/portfolio/SIERA.png',
@@ -104,10 +104,10 @@ export const projects = [
   {
     id: 'kubi',
     title: 'KUBI',
-    category: 'UI/UX',
-    categories: ['UI/UX', 'Web App'],
+    category: 'Web App',
+    categories: ['Web App'],
     description:
-      'Aplikasi web interaktif modern dengan antarmuka minimalis, navigasi responsif, dan micro-interaction halus berbasis komponen.',
+      'Platform kursus hobi berbasis web untuk menjelajahi dan mendaftar kursus, melakukan pembayaran dengan verifikasi admin, mengakses materi, memberi ulasan, serta mengunduh sertifikat PDF.',
     tech: ['Laravel', 'Tailwind CSS', 'MySQL'],
     image:
       '/portfolio/KUBI.png',
@@ -121,7 +121,7 @@ export const projects = [
     category: 'Web App',
     categories: ['Web App'],
     description:
-      'Aplikasi web utilitas & perhitungan teknik sipil yang membantu estimasi kebutuhan material dan kalkulasi struktur dasar secara praktis.',
+      'Platform e-learning dan toko e-book untuk Teknik Sipil dengan katalog kursus video, checkout via WhatsApp, dan panel admin. Berkontribusi dalam slicing halaman Kursus, Tentang Kami, dan FAQ.',
     tech: ['JavaScript', 'Tailwind CSS', 'Laravel', 'MySQL'],
     image:
       '/portfolio/sipilsaku.png',
