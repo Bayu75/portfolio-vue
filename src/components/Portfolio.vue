@@ -58,7 +58,7 @@ const handleImageError = (projectId) => {
               :alt="`Pratinjau proyek ${project.title}`"
               @error="handleImageError(project.id)"
               loading="lazy"
-              class="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
+              class="h-full w-full object-cover object-center transition-transform duration-500"
             />
             <div class="absolute top-4 left-4 flex flex-wrap gap-1.5">
               <span
