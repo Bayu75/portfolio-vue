@@ -30,6 +30,7 @@ export const navLinks = [
   { label: 'About', href: '#about', id: 'about' },
   { label: 'Skills', href: '#skills', id: 'skills' },
   { label: 'Projects', href: '#projects', id: 'projects' },
+  { id: 'certificates', label: 'Certificates', href: '#certificates' },
   { label: 'Contact', href: '#contact', id: 'contact' },
 ]
 
@@ -128,5 +129,26 @@ export const projects = [
     fallbackImage: 'https://placehold.co/900x560/1e293b/38bdf8?text=SipilSaku',
     demoUrl: '',
     repoUrl: 'https://github.com/chandraputra06/sipilsaku',
+  },
+]
+
+export const certificates = [
+  {
+    id: 1,
+    title: 'Belajar Dasar AI',
+    issuer: 'Dicoding Indonesia',
+    date: '2025',
+    credentialId: 'RVZKG7WEQXD5',
+    credentialUrl: 'https://www.dicoding.com/certificates/RVZKG7WEQXD5',
+    image: '/sertifikat/belajar-dasar-ai.png',
+  },
+  {
+    id: 2,
+    title: 'Belajar Dasar Pemograman Web',
+    issuer: 'Dicoding Indonesia',
+    date: '2026',
+    credentialId: 'ERZRL25Y2ZYV',
+    credentialUrl: 'https://www.dicoding.com/certificates/ERZRL25Y2ZYV',
+    image: '/sertifikat/belajar-dasar-pemrograman-web.png',
   },
 ]
