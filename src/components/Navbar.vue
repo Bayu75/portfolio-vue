@@ -182,7 +182,7 @@ onUnmounted(() => {
     >
       <div
         v-if="isMenuOpen"
-        class="border-t border-slate-200 bg-white/95 px-4 py-3 backdrop-blur-md md:hidden dark:border-slate-800 dark:bg-slate-900/95"
+        class="absolute inset-x-0 top-full border-b border-t border-slate-200 bg-white/95 px-4 py-3 shadow-lg backdrop-blur-md md:hidden dark:border-slate-800 dark:bg-slate-900/95"
       >
         <nav class="flex flex-col gap-1" aria-label="Navigasi mobile">
           <a
