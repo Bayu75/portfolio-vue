@@ -166,11 +166,13 @@ const copyEmail = async () => {
 <template>
   <section
     id="contact"
-    class="scroll-mt-16 py-20 sm:py-24 transition-colors duration-300"
+    class="overflow-x-clip scroll-mt-16 py-20 sm:py-24 transition-colors duration-300"
   >
     <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
       <!-- Header -->
-      <div class="mx-auto mb-12 max-w-2xl text-center">
+      <div 
+        data-sal="slide-up" data-sal-duration="700"
+        class="mx-auto mb-12 max-w-2xl text-center">
         <span
           class="inline-block py-1 text-xs font-semibold uppercase tracking-wider text-blue-600 dark:text-sky-400"
         >
@@ -187,12 +189,13 @@ const copyEmail = async () => {
         </p>
       </div>
 
-      <div class="grid gap-8 lg:grid-cols-12">
+      <div class="grid grid-cols-1 gap-6 sm:gap-8 lg:grid-cols-12">
         <!-- Collaboration CTA & Direct Links -->
         <div
-          class="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-7 shadow-sm transition-colors duration-300 sm:p-8 lg:col-span-5 dark:border-slate-800 dark:bg-slate-900"
+          data-sal="slide-up" data-sal-duration="700" data-sal-delay="300"
+          class="min-w-0 flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition-colors duration-300 sm:p-8 lg:col-span-5 dark:border-slate-800 dark:bg-slate-900"
         >
-          <div>
+          <div class="min-w-0">
             <h3
               class="font-display text-xl font-bold text-slate-900 dark:text-slate-100"
             >
@@ -212,14 +215,14 @@ const copyEmail = async () => {
                 :href="profile.socials.github"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="group flex items-center gap-4 rounded-2xl border border-slate-200 bg-slate-50 p-4 transition-all duration-200 hover:border-blue-400 hover:bg-blue-50/40 dark:border-slate-800 dark:bg-slate-950/60 dark:hover:border-sky-500/50 dark:hover:bg-sky-500/5"
+                class="group flex items-center gap-3.5 rounded-2xl border border-slate-200 bg-slate-50 p-3.5 transition-all duration-200 hover:border-blue-400 hover:bg-blue-50/40 sm:gap-4 sm:p-4 dark:border-slate-800 dark:bg-slate-950/60 dark:hover:border-sky-500/50 dark:hover:bg-sky-500/5"
               >
                 <div
                   class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white text-slate-800 shadow-sm transition-colors duration-200 group-hover:text-blue-600 dark:bg-slate-900 dark:text-slate-200 dark:group-hover:text-sky-400"
                 >
                   <Icon icon="ri:github-fill" class="h-5 w-5" />
                 </div>
-                <div class="min-w-0">
+                <div class="min-w-0 flex-1">
                   <p class="text-xs font-medium text-slate-500 dark:text-slate-400">
                     GitHub
                   </p>
@@ -234,14 +237,14 @@ const copyEmail = async () => {
                 :href="profile.socials.linkedin"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="group flex items-center gap-4 rounded-2xl border border-slate-200 bg-slate-50 p-4 transition-all duration-200 hover:border-blue-400 hover:bg-blue-50/40 dark:border-slate-800 dark:bg-slate-950/60 dark:hover:border-sky-500/50 dark:hover:bg-sky-500/5"
+                class="group flex items-center gap-3.5 rounded-2xl border border-slate-200 bg-slate-50 p-3.5 transition-all duration-200 hover:border-blue-400 hover:bg-blue-50/40 sm:gap-4 sm:p-4 dark:border-slate-800 dark:bg-slate-950/60 dark:hover:border-sky-500/50 dark:hover:bg-sky-500/5"
               >
                 <div
                   class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white text-slate-800 shadow-sm transition-colors duration-200 group-hover:text-blue-600 dark:bg-slate-900 dark:text-slate-200 dark:group-hover:text-sky-400"
                 >
                   <Icon icon="ri:linkedin-fill" class="h-5 w-5" />
                 </div>
-                <div class="min-w-0">
+                <div class="min-w-0 flex-1">
                   <p class="text-xs font-medium text-slate-500 dark:text-slate-400">
                     LinkedIn
                   </p>
@@ -253,18 +256,18 @@ const copyEmail = async () => {
 
               <!-- Email -->
               <div
-                class="flex items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-800 dark:bg-slate-950/60"
+                class="flex items-center justify-between gap-2.5 rounded-2xl border border-slate-200 bg-slate-50 p-3.5 sm:gap-3 sm:p-4 dark:border-slate-800 dark:bg-slate-950/60"
               >
                 <a
                   :href="`mailto:${profile.socials.email}`"
-                  class="group flex min-w-0 items-center gap-4"
+                  class="group flex min-w-0 flex-1 items-center gap-3.5 sm:gap-4"
                 >
                   <div
                     class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white text-slate-800 shadow-sm transition-colors duration-200 group-hover:text-blue-600 dark:bg-slate-900 dark:text-slate-200 dark:group-hover:text-sky-400"
                   >
                     <Icon icon="ri:mail-line" class="h-5 w-5" />
                   </div>
-                  <div class="min-w-0">
+                  <div class="min-w-0 flex-1">
                     <p class="text-xs font-medium text-slate-500 dark:text-slate-400">
                       Email
                     </p>
@@ -290,7 +293,7 @@ const copyEmail = async () => {
           >
             <Icon
               icon="ri:map-pin-line"
-              class="h-4 w-4 text-blue-600 dark:text-sky-400"
+              class="h-4 w-4 shrink-0 text-blue-600 dark:text-sky-400"
             />
             <span>
               Berdomisili di {{ profile.location }} &bull; Terbuka untuk kerja remote
@@ -300,7 +303,8 @@ const copyEmail = async () => {
 
         <!-- Contact Form -->
         <div
-          class="rounded-2xl border border-slate-200 bg-white p-7 shadow-sm transition-colors duration-300 sm:p-8 lg:col-span-7 dark:border-slate-800 dark:bg-slate-900"
+          data-sal="slide-up" data-sal-duration="700" data-sal-delay="400"
+          class="min-w-0 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition-colors duration-300 sm:p-8 lg:col-span-7 dark:border-slate-800 dark:bg-slate-900"
         >
           <form @submit.prevent="handleSubmit" novalidate class="space-y-5">
             <!-- Name -->

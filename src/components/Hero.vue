@@ -38,13 +38,16 @@ const nameLines = computed(() => {
         <h1
           class="pointer-events-none absolute inset-x-0 top-[35%] z-0 -translate-y-1/2 select-none text-center font-display text-[clamp(2.8rem,13.2vw,8.5rem)] font-extrabold leading-[0.95] tracking-tight sm:top-[44%]"
         >
-          <span
-            v-for="(line, index) in nameLines"
-            :key="index"
-            class="block whitespace-nowrap bg-gradient-to-b from-blue-600 via-blue-500 to-sky-500 bg-clip-text text-transparent dark:from-sky-300 dark:via-sky-400 dark:to-blue-500"
-          >
-            {{ line }}
-          </span>
+          <div data-sal="slide-up" data-sal-duration="450">
+            <span
+              v-for="(line, index) in nameLines"
+              :key="index"
+              :style="{ animationDelay: index === 1 ? '-2.25s' : '0s' }"
+              class="animate-smooth-float block whitespace-nowrap bg-gradient-to-b from-blue-600 via-blue-500 to-sky-500 bg-clip-text text-transparent dark:from-sky-300 dark:via-sky-400 dark:to-blue-500"
+            >
+              {{ line }}
+            </span>
+          </div>
         </h1>
 
         <!-- Foreground Cutout Photo -->
@@ -52,6 +55,7 @@ const nameLines = computed(() => {
           class="pointer-events-none relative z-10 flex justify-center select-none"
         >
           <img
+            data-sal="slide-up" data-sal-duration="600" data-sal-delay="450"
             :src="avatarSrc"
             :alt="profile.name"
             @error="handleAvatarError"
@@ -62,6 +66,7 @@ const nameLines = computed(() => {
 
       <!-- CTA Buttons -->
       <div
+        data-sal="slide-up" data-sal-duration="450" data-sal-delay="850"
         class="relative z-20 -mt-5 flex flex-wrap items-center justify-center gap-3.5 sm:-mt-7 sm:gap-4"
       >
         <a
