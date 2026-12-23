@@ -1,10 +1,16 @@
 <script setup>
-import { ref, computed } from "vue";
+import { ref, computed, watch, nextTick } from "vue";
 import { Icon } from "@iconify/vue";
 import { projects } from "../data/portfolio";
+import sal from "sal.js";
 
 const activeCategory = ref("Semua");
 const failedImages = ref({});
+
+watch(activeCategory, async () => {
+  await nextTick();
+  sal({ once: true, threshold: 0.15 });
+});
 
 const categories = computed(() => {
   const uniqueCategories = new Set();
@@ -47,7 +53,9 @@ const handleImageError = (projectId) => {
       <div
         class="mb-14 flex flex-col justify-between gap-6 lg:flex-row lg:items-end"
       >
-        <div class="max-w-2xl">
+        <div 
+          data-sal="slide-up" data-sal-duration= "700"
+          class="max-w-2xl">
           <span
             class="inline-block py-1 text-xs font-semibold uppercase tracking-wider text-blue-600 dark:text-sky-400"
           >
@@ -71,8 +79,11 @@ const handleImageError = (projectId) => {
           aria-label="Filter kategori proyek"
         >
           <button
-            v-for="category in categories"
+            v-for="(category, index) in categories"
             :key="category"
+            data-sal="slide-up"
+            data-sal-duration="600"
+            :data-sal-delay="Math.min(1000, 150 + index * 100)"
             type="button"
             role="tab"
             :aria-selected="activeCategory === category"
@@ -94,6 +105,7 @@ const handleImageError = (projectId) => {
         <article
           v-for="(project, index) in filteredProjects"
           :key="project.id"
+          data-sal="slide-up" data-sal-duration="600" data-sal-delay="150"
           :class="index % 2 === 1 ? 'lg:flex-row-reverse' : 'lg:flex-row'"
           class="group flex flex-col items-center gap-6 lg:gap-12"
         >

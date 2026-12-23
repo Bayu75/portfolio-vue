@@ -19,20 +19,25 @@ const closePreview = () => {
     id="certificates"
     class="scroll-mt-16 border-y border-slate-200/70 bg-white/50 py-20 sm:py-24 transition-colors duration-300 dark:border-slate-800/70 dark:bg-slate-900/30"
   >
-    <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+    <div 
+      class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
       <!-- Section Heading -->
       <div class="mx-auto mb-12 max-w-2xl text-center">
         <span
+        data-sal="slide-up" data-sal-duration= "700"
           class="inline-block px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-blue-600 dark:text-sky-400"
         >
           Certificates
         </span>
         <h2
+        data-sal="slide-up" data-sal-duration= "700"
           class="mt-4 font-display text-2xl font-bold tracking-tight text-slate-900 sm:text-4xl dark:text-slate-100"
         >
           Sertifikasi &amp; Pelatihan
         </h2>
-        <p class="mt-3 text-base text-slate-600 dark:text-slate-400">
+        <p 
+        data-sal="slide-up" data-sal-duration= "700"
+        class="mt-3 text-base text-slate-600 dark:text-slate-400">
           Bukti kompetensi teknis dan penyelesaian program pelatihan di bidang pengembangan perangkat lunak.
         </p>
       </div>
@@ -40,8 +45,11 @@ const closePreview = () => {
       <!-- Certificates Grid -->
       <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         <article
-          v-for="cert in certificates"
+          v-for="(cert, index) in certificates"
           :key="cert.id"
+          data-sal="slide-up"
+          data-sal-duration="600"
+          :data-sal-delay="Math.min(1000, 150 + index * 100)"
           class="group flex flex-col justify-between overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-blue-400/70 hover:shadow-lg hover:shadow-blue-500/10 dark:border-slate-800 dark:bg-slate-900 dark:hover:border-sky-500/50 dark:hover:shadow-sky-500/10"
         >
           <div>

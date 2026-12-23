@@ -170,7 +170,9 @@ const copyEmail = async () => {
   >
     <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
       <!-- Header -->
-      <div class="mx-auto mb-12 max-w-2xl text-center">
+      <div 
+        data-sal="slide-up" data-sal-duration= "700"
+        class="mx-auto mb-12 max-w-2xl text-center">
         <span
           class="inline-block py-1 text-xs font-semibold uppercase tracking-wider text-blue-600 dark:text-sky-400"
         >
@@ -190,6 +192,7 @@ const copyEmail = async () => {
       <div class="grid gap-8 lg:grid-cols-12">
         <!-- Collaboration CTA & Direct Links -->
         <div
+          data-sal="slide-up" data-sal-duration= "700" data-sal-delay="300"
           class="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-7 shadow-sm transition-colors duration-300 sm:p-8 lg:col-span-5 dark:border-slate-800 dark:bg-slate-900"
         >
           <div>
@@ -300,6 +303,7 @@ const copyEmail = async () => {
 
         <!-- Contact Form -->
         <div
+          data-sal="slide-up" data-sal-duration= "700" data-sal-delay="400"
           class="rounded-2xl border border-slate-200 bg-white p-7 shadow-sm transition-colors duration-300 sm:p-8 lg:col-span-7 dark:border-slate-800 dark:bg-slate-900"
         >
           <form @submit.prevent="handleSubmit" novalidate class="space-y-5">
