@@ -27,15 +27,10 @@ const toggleTheme = () => {
 onMounted(() => {
   try {
     const savedTheme = localStorage.getItem('theme')
-    if (savedTheme === 'dark') {
-      isDark.value = true
-    } else if (savedTheme === 'light') {
-      isDark.value = false
-    } else {
-      isDark.value = document.documentElement.classList.contains('dark')
-    }
+    // Default selalu Light Mode (false), kecuali user pernah memilih 'dark'
+    isDark.value = savedTheme === 'dark'
   } catch {
-    isDark.value = document.documentElement.classList.contains('dark')
+    isDark.value = false
   }
   applyTheme(isDark.value)
 })
@@ -54,9 +49,9 @@ watch(isDark, (newValue) => {
   <div
     class="relative min-h-screen overflow-x-clip bg-slate-50 text-slate-900 transition-colors duration-300 dark:bg-slate-950 dark:text-slate-100"
   >
-    <!-- Pola Cahaya Bulat Berulang Full Halaman -->
+    <!-- Pola Cahaya Bulat (Fixed seukuran viewport untuk menghemat RAM/GPU) -->
     <div
-      class="bg-glow-orbs pointer-events-none absolute inset-0 z-0 select-none"
+      class="bg-glow-orbs pointer-events-none fixed inset-0 z-0 select-none"
       aria-hidden="true"
     ></div>
 
