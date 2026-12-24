@@ -2,6 +2,9 @@
 import { reactive, ref, onUnmounted } from "vue";
 import { Icon } from "@iconify/vue";
 import { profile } from "../data/portfolio";
+import { useLanguage } from "../composables/useLanguage";
+
+const { locale, t } = useLanguage();
 
 const form = reactive({
   name: "",
@@ -58,27 +61,29 @@ const validateForm = () => {
   errors.email = "";
   errors.message = "";
 
+  const errText = t.value.contact.errors;
+
   if (!form.name.trim()) {
-    errors.name = "Nama wajib diisi.";
+    errors.name = errText.nameRequired;
     valid = false;
   } else if (form.name.trim().length < 2) {
-    errors.name = "Nama minimal 2 karakter.";
+    errors.name = errText.nameMin;
     valid = false;
   }
 
   if (!form.email.trim()) {
-    errors.email = "Email wajib diisi.";
+    errors.email = errText.emailRequired;
     valid = false;
   } else if (!emailRegex.test(form.email.trim())) {
-    errors.email = "Format email tidak valid.";
+    errors.email = errText.emailInvalid;
     valid = false;
   }
 
   if (!form.message.trim()) {
-    errors.message = "Pesan wajib diisi.";
+    errors.message = errText.messageRequired;
     valid = false;
   } else if (form.message.trim().length < 10) {
-    errors.message = "Pesan minimal 10 karakter.";
+    errors.message = errText.messageMin;
     valid = false;
   }
 
@@ -92,7 +97,7 @@ const getFormattedDateTime = () => {
     day: "numeric",
     month: "long",
     year: "numeric",
-    timeZone: "Asia/Makassar", // WITA (ubah ke 'Asia/Jakarta' jika ingin WIB, atau hapus baris ini agar mengikuti zona waktu pengunjung)
+    timeZone: "Asia/Makassar",
   }).format(now);
 
   const timePart = new Intl.DateTimeFormat("id-ID", {
@@ -108,6 +113,8 @@ const getFormattedDateTime = () => {
 
 const handleSubmit = async () => {
   if (!validateForm()) return;
+
+  const toastText = t.value.contact.toast;
 
   isLoading.value = true;
   try {
@@ -127,24 +134,12 @@ const handleSubmit = async () => {
       form.name = "";
       form.email = "";
       form.message = "";
-      triggerToast(
-        "success",
-        "Pesan berhasil dikirim!",
-        "Terima kasih, pesan Anda sudah diteruskan ke Telegram saya."
-      );
+      triggerToast("success", toastText.successTitle, toastText.successMsg);
     } else {
-      triggerToast(
-        "error",
-        "Pengiriman Gagal",
-        "Gagal mengirim pesan ke Telegram. Silakan coba lagi nanti."
-      );
+      triggerToast("error", toastText.errorTitle, toastText.errorMsg);
     }
   } catch {
-    triggerToast(
-      "error",
-      "Kesalahan Jaringan",
-      "Tidak dapat terhubung ke server. Periksa koneksi internet Anda."
-    );
+    triggerToast("error", toastText.networkTitle, toastText.networkMsg);
   } finally {
     isLoading.value = false;
   }
@@ -170,43 +165,44 @@ const copyEmail = async () => {
   >
     <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
       <!-- Header -->
-      <div 
-        data-sal="slide-up" data-sal-duration="700"
-        class="mx-auto mb-12 max-w-2xl text-center">
+      <div
+        data-sal="slide-up"
+        data-sal-duration="700"
+        class="mx-auto mb-12 max-w-2xl text-center"
+      >
         <span
           class="inline-block py-1 text-xs font-semibold uppercase tracking-wider text-blue-600 dark:text-sky-400"
         >
-          Hubungi Saya
+          {{ t.contact.badge }}
         </span>
         <h2
           class="mt-4 font-display text-2xl font-bold tracking-tight text-slate-900 sm:text-4xl dark:text-slate-100"
         >
-          Mari Berkolaborasi
+          {{ t.contact.title }}
         </h2>
         <p class="mt-3 text-base text-slate-600 dark:text-slate-400">
-          Terbuka untuk diskusi proyek web, kesempatan magang, maupun kolaborasi
-          pengembangan produk digital.
+          {{ t.contact.subtitle }}
         </p>
       </div>
 
       <div class="grid grid-cols-1 gap-6 sm:gap-8 lg:grid-cols-12">
         <!-- Collaboration CTA & Direct Links -->
         <div
-          data-sal="slide-up" data-sal-duration="700" data-sal-delay="300"
+          data-sal="slide-up"
+          data-sal-duration="700"
+          data-sal-delay="300"
           class="min-w-0 flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition-colors duration-300 sm:p-8 lg:col-span-5 dark:border-slate-800 dark:bg-slate-900"
         >
           <div class="min-w-0">
             <h3
               class="font-display text-xl font-bold text-slate-900 dark:text-slate-100"
             >
-              Punya ide proyek menarik?
+              {{ t.contact.cardTitle }}
             </h3>
             <p
               class="mt-3 text-sm leading-relaxed text-slate-600 dark:text-slate-400"
             >
-              Jangan ragu untuk menghubungi saya melalui formulir di samping
-              atau langsung lewat kanal di bawah ini. Saya biasanya membalas
-              dalam 1&times;24 jam.
+              {{ t.contact.cardDesc }}
             </p>
 
             <div class="mt-8 space-y-3">
@@ -282,7 +278,7 @@ const copyEmail = async () => {
                   @click="copyEmail"
                   class="shrink-0 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-600 transition-colors hover:border-blue-300 hover:text-blue-600 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300 dark:hover:border-sky-500/50 dark:hover:text-sky-400 cursor-pointer"
                 >
-                  {{ copiedEmail ? "Tersalin!" : "Salin" }}
+                  {{ copiedEmail ? t.contact.copiedBtn : t.contact.copyBtn }}
                 </button>
               </div>
             </div>
@@ -296,14 +292,21 @@ const copyEmail = async () => {
               class="h-4 w-4 shrink-0 text-blue-600 dark:text-sky-400"
             />
             <span>
-              Berdomisili di {{ profile.location }} &bull; Terbuka untuk kerja remote
+              {{
+                locale === "id"
+                  ? `Berdomisili di ${profile.location?.[locale] || profile.location}`
+                  : `Based in ${profile.location?.[locale] || profile.location}`
+              }}
+              &bull; {{ t.contact.availability }}
             </span>
           </div>
         </div>
 
         <!-- Contact Form -->
         <div
-          data-sal="slide-up" data-sal-duration="700" data-sal-delay="400"
+          data-sal="slide-up"
+          data-sal-duration="700"
+          data-sal-delay="400"
           class="min-w-0 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition-colors duration-300 sm:p-8 lg:col-span-7 dark:border-slate-800 dark:bg-slate-900"
         >
           <form @submit.prevent="handleSubmit" novalidate class="space-y-5">
@@ -313,13 +316,13 @@ const copyEmail = async () => {
                 for="contact-name"
                 class="mb-1.5 block text-sm font-medium text-slate-700 dark:text-slate-300"
               >
-                Nama
+                {{ t.contact.nameLabel }}
               </label>
               <input
                 id="contact-name"
                 v-model="form.name"
                 type="text"
-                placeholder="Masukkan nama Anda"
+                :placeholder="t.contact.namePlaceholder"
                 class="w-full rounded-xl border bg-slate-50 px-4 py-3 text-sm text-slate-900 outline-none transition-colors duration-200 placeholder:text-slate-400 focus:bg-white focus:ring-2 dark:bg-slate-950 dark:text-slate-100 dark:placeholder:text-slate-500 dark:focus:bg-slate-950"
                 :class="
                   errors.name
@@ -341,13 +344,13 @@ const copyEmail = async () => {
                 for="contact-email"
                 class="mb-1.5 block text-sm font-medium text-slate-700 dark:text-slate-300"
               >
-                Email
+                {{ t.contact.emailLabel }}
               </label>
               <input
                 id="contact-email"
                 v-model="form.email"
                 type="email"
-                placeholder="nama@email.com"
+                :placeholder="locale === 'id' ? 'nama@email.com' : 'name@email.com'"
                 class="w-full rounded-xl border bg-slate-50 px-4 py-3 text-sm text-slate-900 outline-none transition-colors duration-200 placeholder:text-slate-400 focus:bg-white focus:ring-2 dark:bg-slate-950 dark:text-slate-100 dark:placeholder:text-slate-500 dark:focus:bg-slate-950"
                 :class="
                   errors.email
@@ -369,13 +372,13 @@ const copyEmail = async () => {
                 for="contact-message"
                 class="mb-1.5 block text-sm font-medium text-slate-700 dark:text-slate-300"
               >
-                Pesan
+                {{ t.contact.messageLabel }}
               </label>
               <textarea
                 id="contact-message"
                 v-model="form.message"
                 rows="5"
-                placeholder="Ceritakan singkat tentang proyek atau kebutuhan kolaborasi Anda..."
+                :placeholder="t.contact.messagePlaceholder"
                 class="w-full resize-none rounded-xl border bg-slate-50 px-4 py-3 text-sm text-slate-900 outline-none transition-colors duration-200 placeholder:text-slate-400 focus:bg-white focus:ring-2 dark:bg-slate-950 dark:text-slate-100 dark:placeholder:text-slate-500 dark:focus:bg-slate-950"
                 :class="
                   errors.message
@@ -397,7 +400,7 @@ const copyEmail = async () => {
               :disabled="isLoading"
               class="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-blue-600 px-6 py-3.5 text-sm font-semibold text-white shadow-lg shadow-blue-600/20 transition-all duration-300 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500/50 disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto dark:bg-sky-500 dark:text-slate-950 dark:shadow-sky-500/20 dark:hover:bg-sky-400 cursor-pointer"
             >
-              <span>{{ isLoading ? "Mengirim..." : "Kirim Pesan" }}</span>
+              <span>{{ isLoading ? t.contact.sendingBtn : t.contact.submitBtn }}</span>
               <Icon icon="ri:send-plane-line" class="h-4 w-4" />
             </button>
           </form>
@@ -459,7 +462,7 @@ const copyEmail = async () => {
           <button
             type="button"
             @click="closeToast"
-            aria-label="Tutup notifikasi"
+            :aria-label="locale === 'id' ? 'Tutup notifikasi' : 'Close notification'"
             class="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg text-slate-400 transition-colors hover:bg-slate-100 hover:text-slate-700 dark:hover:bg-slate-800 dark:hover:text-slate-200 cursor-pointer"
           >
             <Icon icon="ri:close-line" class="h-4 w-4" />

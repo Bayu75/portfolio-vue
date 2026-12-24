@@ -2,7 +2,9 @@
 import { ref } from 'vue'
 import { Icon } from '@iconify/vue'
 import { skills } from '../data/portfolio'
+import { useLanguage } from '../composables/useLanguage'
 
+const { locale, t } = useLanguage()
 const isPaused = ref(false)
 
 const skillIcons = {
@@ -35,16 +37,18 @@ const skillIcons = {
         <span
           class="inline-block px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-blue-600 dark:text-sky-400"
         >
-          Skills
+          {{ t.skills?.badge || 'Skills' }}
         </span>
         <h2
           class="mt-3 font-display text-2xl font-bold tracking-tight text-slate-900 sm:mt-4 sm:text-4xl dark:text-slate-100"
         >
-          Teknologi &amp; Tools
+          {{ t.skills?.title || 'Teknologi & Tools' }}
         </h2>
         <p class="mt-3 text-sm text-slate-600 sm:text-base dark:text-slate-400">
-          Kombinasi framework frontend modern, ekosistem backend yang tangguh,
-          serta tools kolaborasi desain dan versi kode.
+          {{
+            t.skills?.subtitle ||
+            'Kombinasi framework frontend modern, ekosistem backend yang tangguh, serta tools kolaborasi desain dan versi kode.'
+          }}
         </p>
       </div>
 
@@ -87,7 +91,7 @@ const skillIcons = {
               <p
                 class="mt-0.5 line-clamp-1 text-[11px] text-slate-500 sm:mt-1 sm:text-xs dark:text-slate-400"
               >
-                {{ skill.category }}
+                {{ skill.category?.[locale] || skill.category }}
               </p>
             </article>
           </div>
