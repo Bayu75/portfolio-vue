@@ -1,6 +1,9 @@
 <script setup>
 import { computed, ref } from "vue";
 import { profile } from "../data/portfolio";
+import { useLanguage } from "../composables/useLanguage";
+
+const { locale, t } = useLanguage();
 
 const avatarSrc = ref(profile.avatarUrl);
 
@@ -55,7 +58,9 @@ const nameLines = computed(() => {
           class="pointer-events-none relative z-10 flex justify-center select-none"
         >
           <img
-            data-sal="slide-up" data-sal-duration="600" data-sal-delay="450"
+            data-sal="slide-up"
+            data-sal-duration="600"
+            data-sal-delay="450"
             :src="avatarSrc"
             :alt="profile.name"
             @error="handleAvatarError"
@@ -66,14 +71,16 @@ const nameLines = computed(() => {
 
       <!-- CTA Buttons -->
       <div
-        data-sal="slide-up" data-sal-duration="450" data-sal-delay="850"
+        data-sal="slide-up"
+        data-sal-duration="450"
+        data-sal-delay="850"
         class="relative z-20 -mt-5 flex flex-wrap items-center justify-center gap-3.5 sm:-mt-7 sm:gap-4"
       >
         <a
           href="#projects"
           class="inline-flex items-center justify-center gap-2 rounded-2xl bg-blue-600 px-6 py-3.5 text-sm font-semibold text-white shadow-lg shadow-blue-600/20 transition-all duration-300 hover:-translate-y-0.5 hover:bg-blue-700 hover:shadow-blue-600/30 focus:outline-none focus:ring-2 focus:ring-blue-500/50 dark:bg-sky-500 dark:text-slate-950 dark:shadow-sky-500/20 dark:hover:bg-sky-400"
         >
-          Lihat Proyek
+          {{ t.hero.viewProjects }}
           <svg
             class="h-4 w-4"
             viewBox="0 0 24 24"
@@ -89,7 +96,7 @@ const nameLines = computed(() => {
         </a>
 
         <a
-          :href="profile.cvUrl"
+          :href="profile.cvUrl?.[locale] || profile.cvUrl"
           target="_blank"
           rel="noopener noreferrer"
           class="inline-flex items-center justify-center gap-2 rounded-2xl border border-slate-200 bg-white px-6 py-3.5 text-sm font-semibold text-slate-800 shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-blue-300 hover:text-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-500/30 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-100 dark:hover:border-sky-500/50 dark:hover:text-sky-400"
@@ -107,7 +114,7 @@ const nameLines = computed(() => {
             <polyline points="7 10 12 15 17 10" />
             <line x1="12" x2="12" y1="15" y2="3" />
           </svg>
-          Download CV
+          {{ t.hero.downloadCv }}
         </a>
       </div>
     </div>

@@ -1,6 +1,7 @@
 <script setup>
 import { ref, onMounted, onUnmounted } from 'vue'
 import { profile, navLinks } from '../data/portfolio'
+import { useLanguage } from '../composables/useLanguage'
 
 defineProps({
   isDark: {
@@ -10,6 +11,8 @@ defineProps({
 })
 
 const emit = defineEmits(['toggle-theme'])
+
+const { locale, setLanguage, t } = useLanguage()
 
 const isMenuOpen = ref(false)
 const activeSection = ref('')
@@ -70,7 +73,10 @@ onUnmounted(() => {
       </a>
 
       <!-- Desktop Navigation -->
-      <nav class="hidden items-center gap-1 md:flex" aria-label="Navigasi utama">
+      <nav
+        class="hidden items-center gap-1 md:flex"
+        :aria-label="locale === 'id' ? 'Navigasi utama' : 'Main navigation'"
+      >
         <a
           v-for="link in navLinks"
           :key="link.id"
@@ -82,17 +88,67 @@ onUnmounted(() => {
               : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-slate-900 dark:hover:text-slate-100'
           "
         >
-          {{ link.label }}
+          {{ t.nav?.[link.id] || link.label }}
         </a>
       </nav>
 
       <!-- Actions -->
       <div class="flex items-center gap-2">
+        <!-- Language Toggle Button (ID / EN) -->
+        <div
+          role="group"
+          :aria-label="locale === 'id' ? 'Pilih bahasa' : 'Select language'"
+          class="relative inline-flex h-10 items-center rounded-xl border border-slate-200 bg-slate-100/80 p-1 dark:border-slate-800 dark:bg-slate-900"
+        >
+          <!-- Indikator Aktif Bergeser -->
+          <span
+            aria-hidden="true"
+            class="absolute top-1 bottom-1 left-1 w-[calc(50%-0.25rem)] rounded-lg bg-white shadow-xs transition-transform duration-300 ease-out dark:bg-slate-800"
+            :class="locale === 'en' ? 'translate-x-full' : 'translate-x-0'"
+          ></span>
+
+          <button
+            type="button"
+            @click="setLanguage('id')"
+            :aria-pressed="locale === 'id'"
+            class="relative z-10 w-9 py-1 text-xs font-bold tracking-wide transition-colors duration-200 cursor-pointer"
+            :class="
+              locale === 'id'
+                ? 'text-blue-600 dark:text-sky-400'
+                : 'text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200'
+            "
+          >
+            ID
+          </button>
+
+          <button
+            type="button"
+            @click="setLanguage('en')"
+            :aria-pressed="locale === 'en'"
+            class="relative z-10 w-9 py-1 text-xs font-bold tracking-wide transition-colors duration-200 cursor-pointer"
+            :class="
+              locale === 'en'
+                ? 'text-blue-600 dark:text-sky-400'
+                : 'text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200'
+            "
+          >
+            EN
+          </button>
+        </div>
+
         <!-- Theme Toggle Button -->
         <button
           type="button"
           @click="emit('toggle-theme')"
-          :aria-label="isDark ? 'Aktifkan Light Mode' : 'Aktifkan Dark Mode'"
+          :aria-label="
+            isDark
+              ? locale === 'id'
+                ? 'Aktifkan Light Mode'
+                : 'Enable Light Mode'
+              : locale === 'id'
+                ? 'Aktifkan Dark Mode'
+                : 'Enable Dark Mode'
+          "
           :title="isDark ? 'Light Mode' : 'Dark Mode'"
           class="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-700 transition-colors duration-300 hover:border-blue-300 hover:text-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-500/40 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300 dark:hover:border-sky-500/50 dark:hover:text-sky-400 dark:focus:ring-sky-500/40 cursor-pointer"
         >
@@ -137,7 +193,7 @@ onUnmounted(() => {
           type="button"
           @click="isMenuOpen = !isMenuOpen"
           :aria-expanded="isMenuOpen"
-          aria-label="Toggle menu navigasi"
+          :aria-label="locale === 'id' ? 'Toggle menu navigasi' : 'Toggle navigation menu'"
           class="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-700 transition-colors duration-300 hover:border-blue-300 hover:text-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-500/40 md:hidden dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300 dark:hover:border-sky-500/50 dark:hover:text-sky-400 cursor-pointer"
         >
           <svg
@@ -184,7 +240,10 @@ onUnmounted(() => {
         v-if="isMenuOpen"
         class="absolute inset-x-0 top-full border-b border-t border-slate-200 bg-white/95 px-4 py-3 shadow-lg backdrop-blur-md md:hidden dark:border-slate-800 dark:bg-slate-900/95"
       >
-        <nav class="flex flex-col gap-1" aria-label="Navigasi mobile">
+        <nav
+          class="flex flex-col gap-1"
+          :aria-label="locale === 'id' ? 'Navigasi mobile' : 'Mobile navigation'"
+        >
           <a
             v-for="link in navLinks"
             :key="link.id"
@@ -197,7 +256,7 @@ onUnmounted(() => {
                 : 'text-slate-700 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800'
             "
           >
-            {{ link.label }}
+            {{ t.nav?.[link.id] || link.label }}
           </a>
         </nav>
       </div>

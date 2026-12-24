@@ -1,7 +1,9 @@
 <script setup>
 import { Icon } from "@iconify/vue";
 import { profile, navLinks } from "../data/portfolio";
+import { useLanguage } from "../composables/useLanguage";
 
+const { locale, t } = useLanguage();
 const currentYear = new Date().getFullYear();
 </script>
 
@@ -22,13 +24,14 @@ const currentYear = new Date().getFullYear();
           </a>
           <p class="mt-1 text-xs text-slate-500 dark:text-slate-400">
             &copy; {{ currentYear }} {{ profile.name }}.
+            <span v-if="t.footer?.rights">{{ t.footer.rights }}</span>
           </p>
         </div>
 
         <!-- Quick Links -->
         <nav
           class="flex flex-wrap items-center justify-center gap-5"
-          aria-label="Footer navigation"
+          :aria-label="locale === 'id' ? 'Navigasi footer' : 'Footer navigation'"
         >
           <a
             v-for="link in navLinks"
@@ -36,7 +39,7 @@ const currentYear = new Date().getFullYear();
             :href="link.href"
             class="text-xs font-medium text-slate-600 transition-colors duration-200 hover:text-blue-600 dark:text-slate-400 dark:hover:text-sky-400"
           >
-            {{ link.label }}
+            {{ t.nav?.[link.id] || link.label }}
           </a>
         </nav>
 
