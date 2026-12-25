@@ -1,11 +1,22 @@
 <script setup>
 import { ref } from 'vue'
 import { Icon } from '@iconify/vue'
+import { motion } from 'motion-v'
 import { skills } from '../data/portfolio'
 import { useLanguage } from '../composables/useLanguage'
 
 const { locale, t } = useLanguage()
 const isPaused = ref(false)
+
+const easeOutExpo = [0.22, 1, 0.5, 1]
+const springTransition = { type: 'spring', stiffness: 400, damping: 25 }
+const inViewConfig = { once: true, amount: 0.2 }
+
+const revealUp = (delay = 0) => ({
+  opacity: 1,
+  y: 0,
+  transition: { duration: 0.75, delay, ease: easeOutExpo },
+})
 
 const skillIcons = {
   vue: 'simple-icons:vuedotjs',
@@ -25,35 +36,49 @@ const skillIcons = {
 <template>
   <section
     id="skills"
-    class="scroll-mt-16 border-y border-slate-200/70 bg-white/50 py-16 sm:py-24 transition-colors duration-300 dark:border-slate-800/70 dark:bg-slate-900/30"
+    class="scroll-mt-16 border-y border-slate-200/70 bg-white/50 py-16 transition-colors duration-300 sm:py-24 dark:border-slate-800/70 dark:bg-slate-900/30"
   >
-    <div
-      data-sal="slide-up"
-      data-sal-duration="1200"
-      class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8"
-    >
+    <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
       <!-- Section Heading -->
       <div class="mx-auto mb-10 max-w-2xl text-center sm:mb-12">
-        <span
+        <motion.span
+          :initial="{ opacity: 0, y: 32 }"
+          :whileInView="revealUp(0)"
+          :inViewOptions="inViewConfig"
           class="inline-block px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-blue-600 dark:text-sky-400"
         >
           {{ t.skills?.badge || 'Skills' }}
-        </span>
-        <h2
+        </motion.span>
+
+        <motion.h2
+          :initial="{ opacity: 0, y: 36 }"
+          :whileInView="revealUp(0.1)"
+          :inViewOptions="inViewConfig"
           class="mt-3 font-display text-2xl font-bold tracking-tight text-slate-900 sm:mt-4 sm:text-4xl dark:text-slate-100"
         >
           {{ t.skills?.title || 'Teknologi & Tools' }}
-        </h2>
-        <p class="mt-3 text-sm text-slate-600 sm:text-base dark:text-slate-400">
+        </motion.h2>
+
+        <motion.p
+          :initial="{ opacity: 0, y: 36 }"
+          :whileInView="revealUp(0.2)"
+          :inViewOptions="inViewConfig"
+          class="mt-3 text-sm text-slate-600 sm:text-base dark:text-slate-400"
+        >
           {{
             t.skills?.subtitle ||
             'Kombinasi framework frontend modern, ekosistem backend yang tangguh, serta tools kolaborasi desain dan versi kode.'
           }}
-        </p>
+        </motion.p>
       </div>
 
       <!-- Infinite Left-to-Right Marquee -->
-      <div class="marquee-mask overflow-hidden py-3">
+      <motion.div
+        :initial="{ opacity: 0, y: 40 }"
+        :whileInView="revealUp(0.3)"
+        :inViewOptions="inViewConfig"
+        class="marquee-mask overflow-hidden py-3"
+      >
         <div class="marquee-track" :class="{ 'is-paused': isPaused }">
           <div
             v-for="copy in 2"
@@ -61,9 +86,12 @@ const skillIcons = {
             :aria-hidden="copy === 2"
             class="flex shrink-0 items-stretch gap-3 pr-3 sm:gap-4 sm:pr-4"
           >
-            <article
+            <motion.article
               v-for="skill in skills"
               :key="`${copy}-${skill.name}`"
+              :whileHover="{ y: -4 }"
+              :whileTap="{ scale: 0.98 }"
+              :transition="springTransition"
               @mouseenter="isPaused = true"
               @mouseleave="isPaused = false"
               @focusin="isPaused = true"
@@ -71,7 +99,7 @@ const skillIcons = {
               @touchstart.passive="isPaused = true"
               @touchend="isPaused = false"
               tabindex="0"
-              class="group flex w-28 shrink-0 flex-col items-center justify-center rounded-xl border border-slate-200 bg-white p-3.5 text-center shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-blue-500 hover:shadow-md hover:shadow-blue-500/10 focus:outline-none focus:ring-2 focus:ring-blue-500/40 sm:w-36 sm:rounded-2xl sm:p-4 dark:border-slate-800 dark:bg-slate-900 dark:hover:border-sky-400 dark:hover:shadow-sky-500/10 dark:focus:ring-sky-500/40"
+              class="group flex w-28 shrink-0 flex-col items-center justify-center rounded-xl border border-slate-200 bg-white p-3.5 text-center shadow-sm transition-colors duration-300 hover:border-blue-500 hover:shadow-md hover:shadow-blue-500/10 focus:outline-none focus:ring-2 focus:ring-blue-500/40 sm:w-36 sm:rounded-2xl sm:p-4 dark:border-slate-800 dark:bg-slate-900 dark:hover:border-sky-400 dark:hover:shadow-sky-500/10 dark:focus:ring-sky-500/40"
             >
               <!-- Icon Container -->
               <div
@@ -93,10 +121,10 @@ const skillIcons = {
               >
                 {{ skill.category?.[locale] || skill.category }}
               </p>
-            </article>
+            </motion.article>
           </div>
         </div>
-      </div>
+      </motion.div>
     </div>
   </section>
 </template>
