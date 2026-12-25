@@ -9,7 +9,16 @@ export default async function handler(req, res) {
     return res.status(405).json({ ok: false, message: "Method not allowed" });
   }
 
-  const { name, email, message, sentAt } = req.body || {};
+  const { name, email, message, website } = req.body || {};
+  if (website) return res.status(200).json({ ok: true }); // honeypot untuk bot
+  const valid = (v, min, max) =>
+    typeof v === "string" && v.trim().length >= min && v.length <= max;
+
+  if (!valid(name, 2, 100) || !valid(email, 5, 150) ||
+      !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !valid(message, 10, 3000)) {
+    return res.status(400).json({ ok: false, message: "Data tidak valid" });
+  }
+  const sentAt = new Date().toLocaleString("id-ID", { timeZone: "Asia/Makassar" });
 
   if (!name || !email || !message) {
     return res.status(400).json({ ok: false, message: "Data tidak lengkap" });
