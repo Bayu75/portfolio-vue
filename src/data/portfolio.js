@@ -27,6 +27,7 @@ export const navLinks = [
   { label: 'Skills', href: '#skills', id: 'skills' },
   { label: 'Projects', href: '#projects', id: 'projects' },
   { id: 'certificates', label: 'Certificates', href: '#certificates' },
+  { id: 'gallery', label: 'Gallery', href: '#gallery' },
   { label: 'Contact', href: '#contact', id: 'contact' },
 ]
 
@@ -218,5 +219,38 @@ export const certificates = [
     credentialId: 'ERZRL25Y2ZYV',
     credentialUrl: 'https://www.dicoding.com/certificates/ERZRL25Y2ZYV',
     image: '/sertifikat/belajar-dasar-pemrograman-web.webp',
+  },
+]
+
+export const gallery = [
+  {
+    id: 'sic-impact-2026',
+    category: { id: 'SIC IMPACT', en: 'SIC IMPACT' },
+    year: '2026',
+    title: {
+      id: 'Kegiatan SIC IMPACT 2026',
+      en: 'SIC IMPACT 2026 Activity',
+    },
+    location: 'Petang, Badung, Bali',
+    image: '/gallery/SIC-IMPACT-2026.webp',
+    caption: {
+      id: 'Dokumentasi ketika melaksanakan kegiatan SIC IMPACT 2026.',
+      en: 'Documentation while carrying out the SIC IMPACT 2026 activity.',
+    },
+  },
+  {
+    id: 'sic-2026',
+    category: { id: 'SIC', en: 'SIC' },
+    year: '2026',
+    title: {
+      id: 'Fungsionaris SIC 2026',
+      en: 'SIC 2026 Committee Documentation',
+    },
+    location: 'Universitas Udayana',
+    image: '/gallery/SIC.webp',
+    caption: {
+      id: 'Sesi dokumentasi seluruh anggota fungsionaris SIC 2026 pada akhir periode.',
+      en: 'Group documentation session with all SIC 2026 committee members at the end of the term.',
+    },
   },
 ]
