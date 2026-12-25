@@ -213,7 +213,7 @@ export const certificates = [
   },
   {
     id: 2,
-    title: 'Belajar Dasar Pemograman Web',
+    title: 'Belajar Dasar Pemrograman Web',
     issuer: 'Dicoding Indonesia',
     date: '2026',
     credentialId: 'ERZRL25Y2ZYV',
