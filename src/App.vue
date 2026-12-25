@@ -6,6 +6,7 @@ import About from './components/About.vue'
 import Skills from './components/Skills.vue'
 import Portfolio from './components/Portfolio.vue'
 import Certificates from './components/Certificates.vue'
+import Gallery from './components/Gallery.vue'
 import Contact from './components/Contact.vue'
 import Footer from './components/Footer.vue'
 
@@ -64,6 +65,7 @@ watch(isDark, (newValue) => {
         <Skills />
         <Portfolio />
         <Certificates />
+        <Gallery />
         <Contact />
       </main>
       <Footer />

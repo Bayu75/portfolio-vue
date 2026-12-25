@@ -6,6 +6,7 @@ export const translations = {
       skills: "Skills",
       projects: "Proyek",
       certificates: "Sertifikat",
+      gallery: "Gallery",
       contact: "Kontak",
     },
     hero: {
@@ -79,6 +80,11 @@ export const translations = {
     footer: {
       rights: "Hak cipta dilindungi.",
     },
+    gallery: {
+      badge: 'Memori',
+      title: 'Dokumentasi & Momen Kegiatan',
+      subtitle: 'Catatan visual dari berbagai kegiatan organisasi, kepanitiaan, dan kebersamaan tim di kampus maupun lapangan.',
+    },
   },
   en: {
     nav: {
@@ -87,6 +93,7 @@ export const translations = {
       skills: "Skills",
       projects: "Projects",
       certificates: "Certificates",
+      gallery: "Gallery",
       contact: "Contact",
     },
     hero: {
@@ -159,6 +166,11 @@ export const translations = {
     },
     footer: {
       rights: "All rights reserved.",
+    },
+    gallery: {
+      badge: 'Memories',
+      title: 'Documentation & Activity Moments',
+      subtitle: 'Visual notes from organizational activities, committee events, and team collaborations on campus and in the field.',
     },
   },
 };
