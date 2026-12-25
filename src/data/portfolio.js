@@ -71,6 +71,11 @@ export const projects = [
   {
     id: 'moviematch',
     title: 'MovieMatch',
+    role: {
+      id: 'Machine Learning & Recommender System Engineer',
+      en: 'Machine Learning & Recommender System Engineer',
+    },
+    isTeam: true,
     categories: ['Machine Learning', 'Web App'],
     description: {
       id: 'Aplikasi web rekomendasi film berbasis Content-Based Filtering menggunakan TF-IDF dan Cosine Similarity untuk mencari kemiripan film berdasarkan sinopsis, kata kunci, genre, dan pemeran. Dilengkapi fitur eksplorasi katalog, pencarian film serupa lengkap dengan indikator tingkat kemiripan, sistem autentikasi pengguna, mode terang/gelap, serta pengujian unit dan dukungan deployment Docker.',
@@ -93,6 +98,11 @@ export const projects = [
   {
     id: 'taniloka',
     title: 'TaniLoka',
+    role: {
+      id: 'Project Lead & Full-Stack Developer (Auth & Admin)',
+      en: 'Project Lead & Full-Stack Developer (Auth & Admin)',
+    },
+    isTeam: true,
     category: 'Web App',
     categories: ['Web App'],
     description: {
@@ -108,6 +118,11 @@ export const projects = [
   {
     id: 'siera',
     title: 'SIERA',
+    role: {
+      id: 'Full-Stack Developer (Modul Kaprodi)',
+      en: 'Full-Stack Developer (Head of Study Program Module)',
+    },
+    isTeam: true,
     category: 'Web App',
     categories: ['Web App'],
     description: {
@@ -123,6 +138,11 @@ export const projects = [
   {
     id: 'web-portfolio',
     title: 'Web Portfolio',
+    role: {
+      id: 'Solo Frontend Developer & UI/UX Designer',
+      en: 'Solo Frontend Developer & UI/UX Designer',
+    },
+    isTeam: false,
     category: 'Web App',
     categories: ['Web App'],
     description: {
@@ -140,6 +160,11 @@ export const projects = [
   {
     id: 'kubi',
     title: 'KUBI',
+    role: {
+      id: 'Full-Stack Web Developer',
+      en: 'Full-Stack Web Developer',
+    },
+    isTeam: true,
     category: 'Web App',
     categories: ['Web App'],
     description: {
@@ -155,6 +180,11 @@ export const projects = [
   {
     id: 'sipilsaku',
     title: 'SipilSaku',
+    role: {
+      id: 'Frontend Developer & UI/UX Designer',
+      en: 'Frontend Developer & UI/UX Designer',
+    },
+    isTeam: true,
     category: 'Web App',
     categories: ['Web App'],
     description: {

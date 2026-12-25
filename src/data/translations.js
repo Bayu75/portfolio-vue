@@ -10,7 +10,7 @@ export const translations = {
     },
     hero: {
       viewProjects: "Lihat Proyek",
-      downloadCv: "Download CV",
+      downloadCv: "Unduh CV",
     },
     about: {
       badge: "Tentang Saya",
@@ -32,7 +32,7 @@ export const translations = {
       liveDemo: "Live Demo",
     },
     certificates: {
-      badge: "Certificates",
+      badge: "Sertifikat",
       title: "Sertifikasi & Pelatihan",
       subtitle:
         "Bukti kompetensi teknis dan penyelesaian program pelatihan di bidang pengembangan perangkat lunak.",
